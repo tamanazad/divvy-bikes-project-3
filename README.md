@@ -57,7 +57,7 @@ A partial run for testing: `MONTHS=02,03 python build_dataset.py`.
 | `data/merge_report.txt` | verification log from the last run |
 | `cluster.ipynb` | station clustering: usage-profile features, k selection, k-means, cluster map |
 | `exploratory_findings.ipynb` | rides against temperature and weather: bins, histograms, box plots, outliers by temperature band |
-| `PredictRides_LinearReg.ipynb` | January forecast: linear regression on real daily weather, day of week, rain, snow and wind |
+| `PredictRides_LinearReg.ipynb` | **the forecasting model** (Isaac) — linear regression on daily weather and day of week, validated on January 2026, with the error analysis |
 | `dataframe_merger.ipynb` | superseded — see below |
 
 ---
@@ -74,6 +74,49 @@ A partial run for testing: `MONTHS=02,03 python build_dataset.py`.
 | Member / casual | 64.0 % / 36.0 % |
 | Best single weather predictor | apparent temperature, r = **+0.905** |
 | Baseline to beat | **MAE 2,538** (lag-1), *not* 3,245 (lag-7) |
+
+---
+
+## Forecasting model
+
+Built by Isaac in `PredictRides_LinearReg.ipynb`.
+
+Ordinary least squares on four Januaries, 2022–2025 (n = 124 days). Predictors:
+mean daily temperature, rain, snowfall, maximum wind speed, and day of week as
+dummies. **Train R² 0.748.**
+
+Evaluated on **January 2026** — a chronological holdout later than every training
+day, scored against that month's actual weather. No random split, and no realised
+ridership among the predictors.
+
+| | |
+|---|---|
+| Mean absolute error | **718 rides/day** (22,252 rides over 31 days) |
+| Lag-1 persistence on the same month | 1,564 rides/day |
+| Net bias | **−4,522 rides, −3.3 %** (133,242 predicted vs 137,764 actual) |
+
+The model beats same-day persistence by **54 %**. The net −3.3 % is worth reading
+carefully, though: the cumulative chart shows the error **changes sign**. The model
+runs high through the first week (cumulative **+4,500 rides by 4 January**), crosses
+zero around the 9th, and runs low for the rest of the month (bottoming near
+**−5,900** on the 24th). The two halves partly cancel, so the monthly total looks
+more accurate than any individual week — a manager staging bikes off this would be
+over-supplied in early January and under-supplied from mid-month on.
+
+### Error analysis
+
+In the same notebook:
+
+- **Coefficient table** — standard errors, t statistics, p values, 95 % confidence
+  intervals, adjusted R² and the F test. Temperature (**+266 rides per °C**),
+  snowfall (**−337 per cm**) and rain (**−120 per mm**) are each significant at
+  p < 0.001. Wind is not (p = 0.18). Against a Friday baseline, Sunday costs
+  **−1,510 rides** and Saturday **−1,190**; Monday is not distinguishable from
+  Friday.
+- **Permutation importance** — predictors ranked by the R² they cost when shuffled.
+- **Actual vs predicted**, plotted daily across January 2026.
+- **Cumulative signed difference**, which is what exposes the sign change above —
+  the single most useful chart here for anyone acting on the forecast.
 
 ---
 
@@ -105,7 +148,7 @@ unmatched ride-hours so the failure can never be silent again.
 - [x] Data-quality summary
 - [x] Baseline plan
 - [x] Clustering — station usage profiles, k-means, k=4
-- [ ] Forecasting model and chronological evaluation (24 Nov)
+- [x] Forecasting model and chronological evaluation — MAE 718/day on January 2026, against 1,564 for lag-1
 - [ ] Dashboard (1 Dec)
 - [ ] Executive memo, 3 pages (2 Dec)
 
