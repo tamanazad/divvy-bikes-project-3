@@ -17,6 +17,19 @@ modelling choice traces back to that.
 
 ---
 
+## Run the dashboard
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate   # Windows: py -m venv .venv && .\\.venv\\Scripts\\Activate.ps1
+pip install -r dashboard/requirements.txt
+streamlit run dashboard/app.py
+```
+
+Opens at <http://localhost:8501>. Full notes, including what to do before
+presenting live, are in [`dashboard/README.md`](dashboard/README.md).
+
+---
+
 ## Run it from a clean clone
 
 ```bash
@@ -55,6 +68,7 @@ A partial run for testing: `MONTHS=02,03 python build_dataset.py`.
 | `data/station_hourly.csv` | per-station hour-of-day profile, weekday and weekend |
 | `data/station_clusters.csv` | cluster assignment for the 584 stations that qualify |
 | `data/merge_report.txt` | verification log from the last run |
+| `dashboard/app.py` | the interactive Streamlit dashboard — see `dashboard/README.md` |
 | `cluster.ipynb` | station clustering: usage-profile features, k selection, k-means, cluster map |
 | `exploratory_findings.ipynb` | rides against temperature and weather: bins, histograms, box plots, outliers by temperature band |
 | `PredictRides_LinearReg.ipynb` | **the forecasting model** (Isaac) — linear regression on daily weather and day of week, validated on January 2026, with the error analysis |
@@ -149,7 +163,7 @@ unmatched ride-hours so the failure can never be silent again.
 - [x] Baseline plan
 - [x] Clustering — station usage profiles, k-means, k=4
 - [x] Forecasting model and chronological evaluation — MAE 718/day on January 2026, against 1,564 for lag-1
-- [ ] Dashboard (1 Dec)
+- [x] Dashboard — Streamlit, five views, `streamlit run dashboard/app.py`
 - [ ] Executive memo, 3 pages (2 Dec)
 
 ---

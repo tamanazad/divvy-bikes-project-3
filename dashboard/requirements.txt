@@ -1,0 +1,7 @@
+# Dashboard only. The analysis notebooks use the root requirements.txt.
+# Verified together on Python 3.13, 1 Dec 2026.
+streamlit>=1.40,<2
+plotly>=6.0,<8
+pandas>=2.2,<4
+numpy>=1.26,<3
+scikit-learn>=1.4,<2
