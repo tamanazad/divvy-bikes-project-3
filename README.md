@@ -57,7 +57,7 @@ A partial run for testing: `MONTHS=02,03 python build_dataset.py`.
 | `data/merge_report.txt` | verification log from the last run |
 | `cluster.ipynb` | station clustering: usage-profile features, k selection, k-means, cluster map |
 | `exploratory_findings.ipynb` | rides against temperature and weather: bins, histograms, box plots, outliers by temperature band |
-| `predicter.ipynb` | January forecasting work in progress |
+| `PredictRides_LinearReg.ipynb` | January forecast: linear regression on real daily weather, day of week, rain, snow and wind |
 | `dataframe_merger.ipynb` | superseded — see below |
 
 ---
